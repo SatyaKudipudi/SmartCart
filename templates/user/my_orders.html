@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Orders | SmartCart</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body{
+    font-family:'Segoe UI', sans-serif;
+    background:#f3f4f6;
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+.main-wrapper{
+    flex:1;
+}
+
+/* HEADER */
+.main-header{
+    background:linear-gradient(90deg,#111827,#1f2937);
+    color:white;
+    padding:14px 25px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.main-header a{
+    color:#cbd5e1;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+.main-header a:hover{
+    color:white;
+}
+
+/* PAGE TITLE */
+.page-title{
+    font-weight:600;
+    margin-bottom:35px;
+}
+
+/* ORDER CARD */
+.order-card{
+    background:white;
+    padding:25px;
+    border-radius:16px;
+    margin-bottom:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    transition:0.3s ease;
+}
+
+.order-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 18px 40px rgba(0,0,0,0.12);
+}
+
+/* STATUS BADGES */
+.status-paid{
+    background:#16a34a;
+    color:white;
+    padding:6px 14px;
+    border-radius:50px;
+    font-size:12px;
+}
+
+.status-pending{
+    background:#facc15;
+    color:black;
+    padding:6px 14px;
+    border-radius:50px;
+    font-size:12px;
+}
+
+/* EMPTY */
+.empty-box{
+    background:white;
+    padding:40px;
+    border-radius:16px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* FOOTER */
+.main-footer{
+    background:linear-gradient(135deg,#111827,#1f2937);
+    color:#cbd5e1;
+    padding:25px;
+    text-align:center;
+}
+
+.tech-badges .badge{
+    margin:5px;
+    font-size:11px;
+    padding:6px 12px;
+    border-radius:50px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔷 HEADER -->
+<header class="main-header d-flex justify-content-between align-items-center">
+    <div class="fw-bold">🛒 SmartCart</div>
+    <div>
+        <a href="/user-dashboard">Dashboard</a>
+        <a href="/user/products">Shop</a>
+        <a href="/user/cart">Cart</a>
+        <a href="/user/profile">
+            <i class="bi bi-person-circle me-1"></i>
+            {{ session['user_name'] }}
+        </a>
+        <a href="/user-logout" class="text-danger">Logout</a>
+    </div>
+</header>
+
+<div class="container my-5 main-wrapper">
+
+<h2 class="page-title text-center">📦 My Orders</h2>
+
+{% if orders|length == 0 %}
+
+<div class="empty-box">
+    <h5>You haven’t placed any orders yet.</h5>
+    <a href="/user/products" class="btn btn-primary mt-3">
+        Start Shopping →
+    </a>
+</div>
+
+{% else %}
+
+{% for order in orders %}
+<div class="order-card">
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+
+<div>
+<h5 class="fw-bold">Order #{{ order.order_id }}</h5>
+<p class="mb-1"><strong>Amount:</strong> ₹{{ "{:,.2f}".format(order.amount) }}</p>
+<p class="mb-1 text-muted"><strong>Date:</strong> {{ order.created_at }}</p>
+</div>
+
+<div class="mt-3 mt-md-0">
+{% if order.payment_status == 'paid' %}
+<span class="status-paid">Paid</span>
+{% else %}
+<span class="status-pending">Pending</span>
+{% endif %}
+</div>
+
+</div>
+
+<hr>
+
+<div class="mt-3">
+<a href="/user/order-success/{{ order.order_id }}"
+   class="btn btn-outline-primary btn-sm me-2">
+   View Details
+</a>
+
+<a href="/user/download-invoice/{{ order.order_id }}"
+   class="btn btn-success btn-sm">
+   Download Invoice
+</a>
+</div>
+
+</div>
+{% endfor %}
+
+{% endif %}
+
+</div>
+
+<!-- 🔷 FOOTER -->
+<footer class="main-footer">
+    © 2026 SmartCart | Secure & Trusted Shopping <br>
+
+    Developed with ❤️ by 
+    <span style="color:#60a5fa; font-weight:600;">
+        Satya Kudipudi
+    </span>
+
+    <div class="tech-badges mt-3">
+        <span class="badge bg-warning text-dark">Python</span>
+        <span class="badge bg-dark">Flask</span>
+        <span class="badge bg-secondary">SQLite</span>
+        <span class="badge bg-danger">HTML</span>
+        <span class="badge bg-info text-dark">CSS</span>
+        <span class="badge bg-success">JavaScript</span>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

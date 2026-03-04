@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Super Admin Profile</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f3f4f6;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: linear-gradient(90deg, #111827, #1e293b) !important;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            min-height: 100vh;
+            background: #111827;
+            padding-top: 25px;
+        }
+
+        .sidebar a {
+            color: #cbd5e1;
+            display: block;
+            padding: 12px 18px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin: 6px 10px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* ===== PAGE HEADER ===== */
+        .profile-header {
+            background: linear-gradient(270deg, #0d6efd, #6610f2, #0d6efd);
+            background-size: 400% 400%;
+            animation: gradientMove 8s ease infinite;
+            color: white;
+            padding: 25px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ===== PROFILE CARD ===== */
+        .profile-card {
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .profile-img {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #0d6efd;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: linear-gradient(135deg, #111827, #1e293b);
+            color: #f1f5f9;
+            padding: 30px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        footer a {
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover {
+            text-shadow: 0 0 8px rgba(59,130,246,0.6);
+        }
+
+        .tech-badge .badge {
+            margin: 4px;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 11px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-dark px-3">
+    <div class="container-fluid">
+
+        <button class="btn btn-outline-light d-lg-none me-2"
+                type="button"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#mobileSidebar">
+            <i class="bi bi-list"></i>
+        </button>
+
+        <span class="navbar-brand fw-bold">
+            ⚡ SmartCart Super Admin
+        </span>
+
+        <div class="dropdown">
+            <button class="btn btn-dark dropdown-toggle d-flex align-items-center"
+                    type="button"
+                    data-bs-toggle="dropdown">
+                <i class="bi bi-person-circle me-2"></i>
+                {{ session['super_admin_name'] }}
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+                <li>
+                    <a class="dropdown-item text-danger" href="/super-admin-logout">
+                        <i class="bi bi-box-arrow-right me-2"></i>Logout
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+<div class="container-fluid">
+<div class="row">
+
+    <!-- ===== SIDEBAR ===== -->
+    <div class="col-lg-2 d-none d-lg-block sidebar">
+
+        <h5 class="text-center text-white mb-4">SmartCart</h5>
+
+        <a href="/super-admin-dashboard">
+            <i class="bi bi-speedometer2 me-2"></i> Dashboard
+        </a>
+
+        <a href="/super-admin/manage-admins">
+            <i class="bi bi-people me-2"></i> Manage Admins
+        </a>
+
+        <a href="/super-admin/profile" class="active">
+            <i class="bi bi-person-circle me-2"></i> Profile
+        </a>
+
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="col-lg-10 col-12 p-4">
+
+        <div class="profile-header">
+            <h3 class="mb-0">Super Admin Profile</h3>
+        </div>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }}">
+                  {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <div class="card profile-card p-4">
+
+            <div class="row g-4">
+
+                <!-- Profile Image -->
+                <div class="col-md-4 text-center">
+                    {% if admin.profile_image %}
+                        <img src="{{ url_for('static', filename='uploads/super_admin_profiles/' + admin.profile_image) }}"
+                             class="profile-img mb-3">
+                    {% else %}
+                        <img src="https://via.placeholder.com/140"
+                             class="profile-img mb-3">
+                    {% endif %}
+                    <p class="text-muted">Profile Picture</p>
+                </div>
+
+                <!-- Profile Form -->
+                <div class="col-md-8">
+
+                    <form method="POST" enctype="multipart/form-data">
+
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" name="name"
+                                   value="{{ admin.name }}"
+                                   class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email"
+                                   value="{{ admin.email }}"
+                                   class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">New Password (Optional)</label>
+                            <input type="password" name="password"
+                                   class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Update Profile Image</label>
+                            <input type="file" name="profile_image"
+                                   class="form-control">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary px-4">
+                            Update Profile
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+<!-- ===== MOBILE SIDEBAR ===== -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="mobileSidebar">
+    <div class="offcanvas-header">
+        <h5>SmartCart</h5>
+        <button type="button" class="btn-close"
+                data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <a href="/super-admin-dashboard" class="d-block mb-2">Dashboard</a>
+        <a href="/super-admin/manage-admins" class="d-block mb-2">Manage Admins</a>
+        <a href="/super-admin/profile" class="d-block mb-2">Profile</a>
+        <a href="/super-admin-logout" class="d-block mb-2 text-danger">Logout</a>
+    </div>
+</div>
+
+<footer>
+    © 2026 SmartCart | Super Admin Panel <br>
+    Developed with ❤️ by 
+    <a href="#">Satya Kudipudi</a>
+
+    <div class="tech-badge mt-3">
+        <span class="badge bg-warning text-dark">Python</span>
+        <span class="badge bg-dark">Flask</span>
+        <span class="badge bg-secondary">SQLite</span>
+        <span class="badge bg-primary">HTML</span>
+        <span class="badge bg-info text-dark">CSS</span>
+        <span class="badge bg-success">JavaScript</span>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

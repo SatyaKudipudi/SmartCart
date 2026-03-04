@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Profile | SmartCart</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.profile-card {
+    width: 100%;
+    max-width: 600px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 22px;
+    padding: 40px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    backdrop-filter: blur(10px);
+}
+
+.profile-img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #667eea;
+    transition: 0.3s;
+}
+
+.profile-img:hover {
+    transform: scale(1.05);
+}
+
+.btn-custom {
+    background: linear-gradient(to right, #667eea, #764ba2);
+    border: none;
+    font-weight: 600;
+}
+
+.btn-custom:hover {
+    opacity: 0.9;
+}
+
+/* PREMIUM FOOTER */
+.main-footer {
+    background: linear-gradient(135deg,#111827,#1f2937);
+    color: #cbd5e1;
+    padding: 40px 15px;
+}
+
+.footer-link {
+    color: #cbd5e1;
+    text-decoration: none;
+}
+
+.footer-link:hover {
+    color: white;
+}
+
+.tech-badges .badge {
+    margin: 3px;
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 50px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+<div class="container-fluid px-3">
+<a class="navbar-brand fw-bold" href="/">🛒 SmartCart</a>
+
+<div class="ms-auto">
+<a href="/user-dashboard" class="btn btn-outline-light btn-sm me-2">
+Dashboard
+</a>
+<a href="/user-logout" class="btn btn-danger btn-sm">
+Logout
+</a>
+</div>
+</div>
+</nav>
+
+<!-- MAIN -->
+<div class="main-content">
+
+<div class="profile-card">
+
+<h3 class="text-center mb-4">👤 My Profile</h3>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% for category, message in messages %}
+<div class="alert alert-{{ category }} text-center">
+{{ message }}
+</div>
+{% endfor %}
+{% endwith %}
+
+<form method="POST" enctype="multipart/form-data">
+
+<div class="text-center mb-4">
+{% if user['profile_image'] %}
+<img src="{{ url_for('static', filename='uploads/user_profiles/' + user['profile_image']) }}"
+     class="profile-img">
+{% else %}
+<img src="{{ url_for('static', filename='default.jpg') }}"
+     class="profile-img">
+{% endif %}
+</div>
+
+<div class="mb-3">
+<label class="form-label fw-bold">Name</label>
+<input type="text"
+       name="name"
+       value="{{ user['name'] }}"
+       class="form-control rounded-3"
+       required>
+</div>
+
+<div class="mb-3">
+<label class="form-label fw-bold">Email</label>
+<input type="email"
+       name="email"
+       value="{{ user['email'] }}"
+       class="form-control rounded-3"
+       required>
+</div>
+
+<div class="mb-3">
+<label class="form-label fw-bold">New Password (optional)</label>
+<input type="password"
+       name="password"
+       class="form-control rounded-3">
+</div>
+
+<div class="mb-4">
+<label class="form-label fw-bold">Profile Image</label>
+<input type="file"
+       name="profile_image"
+       class="form-control rounded-3">
+</div>
+
+<button type="submit"
+        class="btn btn-custom w-100 text-white py-2 rounded-3">
+Update Profile
+</button>
+
+</form>
+
+<div class="text-center mt-4">
+<a href="/user-dashboard" class="text-decoration-none fw-bold">
+← Back to Dashboard
+</a>
+</div>
+
+</div>
+</div>
+
+<!-- PREMIUM FOOTER -->
+<footer class="main-footer">
+
+<div class="container">
+<div class="row text-center text-md-start">
+
+<div class="col-md-4 mb-3">
+<h6 class="fw-bold">🛒 SmartCart</h6>
+<p class="small">
+Premium shopping experience with secure checkout and fast delivery.
+</p>
+</div>
+
+<div class="col-md-4 mb-3">
+<h6 class="fw-bold">Quick Links</h6>
+<p class="small mb-1">
+<a href="/user/my-orders" class="footer-link">My Orders</a>
+</p>
+<p class="small mb-1">
+<a href="/user/cart" class="footer-link">Cart</a>
+</p>
+<p class="small mb-1">
+<a href="/user-dashboard" class="footer-link">Dashboard</a>
+</p>
+</div>
+
+<div class="col-md-4 mb-3">
+<h6 class="fw-bold">Developed By</h6>
+
+<p style="font-size:16px; font-weight:600; color:#60a5fa;">
+Satya Kudipudi
+</p>
+
+<div class="tech-badges">
+<span class="badge bg-warning text-dark">Python</span>
+<span class="badge bg-dark">Flask</span>
+<span class="badge bg-secondary">SQLite</span>
+<span class="badge bg-danger">HTML</span>
+<span class="badge bg-info text-dark">CSS</span>
+<span class="badge bg-success">JavaScript</span>
+</div>
+</div>
+
+</div>
+
+<hr class="border-secondary">
+
+<p class="text-center small mb-0">
+© 2026 SmartCart | Secure & Trusted Shopping
+</p>
+
+</div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

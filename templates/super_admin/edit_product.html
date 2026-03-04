@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Product</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f3f4f6;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            min-height: 100vh;
+            background: #111827;
+        }
+
+        .sidebar a {
+            color: #cbd5e1;
+            padding: 10px 15px;
+            display: block;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .sidebar a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .sidebar .logout-link {
+            color: #f87171;
+        }
+
+        /* ===== Animated Premium Header ===== */
+        .main-header {
+            background: linear-gradient(270deg, #111827, #1e293b, #0f172a, #1e293b);
+            background-size: 400% 400%;
+            animation: gradientMove 8s ease infinite;
+            color: #f1f5f9;
+            border-radius: 12px;
+            padding: 18px 22px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+            position: sticky;
+            top: 15px;
+            z-index: 1000;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Card */
+        .card-custom {
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .product-img-preview {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #dee2e6;
+        }
+
+        /* ===== Premium Footer ===== */
+        .premium-footer {
+            background: linear-gradient(135deg, #111827, #1e293b);
+            color: #f1f5f9;
+            padding: 25px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .premium-footer a {
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .premium-footer a:hover {
+            text-shadow: 0 0 10px rgba(59,130,246,0.6);
+        }
+
+        .tech-badge .badge {
+            margin: 4px;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 11px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container-fluid">
+<div class="row">
+
+    <!-- Sidebar -->
+    <div class="col-lg-2 d-none d-lg-block sidebar text-white p-3">
+
+        <h5 class="mb-4">⚡ SmartCart</h5>
+
+        <a href="/super-admin-dashboard">Dashboard</a>
+        <a href="/super-admin/manage-products" class="active">Products</a>
+        <a href="/super-admin/manage-admins">Admins</a>
+        <a href="/super-admin/profile">Profile</a>
+        <a href="/super-admin-logout" class="logout-link">Logout</a>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-lg-10 col-12 p-4">
+
+        <!-- Premium Header -->
+        <header class="main-header d-flex justify-content-between align-items-center mb-4">
+
+            <h5 class="mb-0">
+                <i class="bi bi-pencil-square me-2"></i>
+                Edit Product
+            </h5>
+
+            <div class="d-flex align-items-center gap-3">
+
+                <!-- Notification -->
+                <div class="position-relative">
+                    <i class="bi bi-bell fs-5 text-light"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        3
+                    </span>
+                </div>
+
+                <!-- Dropdown -->
+                <div class="dropdown">
+                    <a class="text-light text-decoration-none dropdown-toggle"
+                       href="#"
+                       role="button"
+                       data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle me-1"></i>
+                        {{ super_admin_name }}
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="/super-admin/profile">Profile</a></li>
+                        <li><a class="dropdown-item text-danger" href="/super-admin-logout">Logout</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- Edit Card -->
+        <div class="card card-custom p-4">
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <div class="row g-4">
+
+                    <!-- Image Section -->
+                    <div class="col-md-4 text-center">
+
+                        <img src="{{ url_for('static', filename='uploads/product_images/' + product.image) }}"
+                             class="product-img-preview mb-3">
+
+                        <div class="mb-3">
+                            <label class="form-label">Change Image</label>
+                            <input type="file" name="image" class="form-control">
+                        </div>
+
+                    </div>
+
+                    <!-- Product Details -->
+                    <div class="col-md-8">
+
+                        <div class="mb-3">
+                            <label class="form-label">Product Name</label>
+                            <input type="text"
+                                   name="name"
+                                   class="form-control"
+                                   value="{{ product.name }}"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea name="description"
+                                      class="form-control"
+                                      rows="4"
+                                      required>{{ product.description }}</textarea>
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Category</label>
+                                <input type="text"
+                                       name="category"
+                                       class="form-control"
+                                       value="{{ product.category }}"
+                                       required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Price (₹)</label>
+                                <input type="number"
+                                       step="0.01"
+                                       name="price"
+                                       class="form-control"
+                                       value="{{ product.price }}"
+                                       required>
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Stock</label>
+                            <input type="number"
+                                   name="stock"
+                                   class="form-control"
+                                   value="{{ product.stock }}"
+                                   required>
+                        </div>
+
+                        <div class="d-flex gap-3 mt-4">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle me-1"></i>Update Product
+                            </button>
+
+                            <a href="/super-admin/manage-products"
+                               class="btn btn-outline-secondary">
+                               Cancel
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+</div>
+</div>
+
+<!-- Premium Footer -->
+<footer class="premium-footer">
+    <div>© 2026 SmartCart | Super Admin Panel</div>
+
+    <div class="mt-2">
+        Developed with ❤️ by 
+        <a href="#" target="_blank">
+            <i class="bi bi-github me-1"></i>
+            Satya Kudipudi
+        </a>
+    </div>
+
+    <div class="tech-badge mt-3">
+        <span class="badge bg-warning text-dark">Python</span>
+        <span class="badge bg-dark">Flask</span>
+        <span class="badge bg-secondary">SQLite</span>
+        <span class="badge bg-primary">HTML</span>
+        <span class="badge bg-info text-dark">CSS</span>
+        <span class="badge bg-success">JavaScript</span>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

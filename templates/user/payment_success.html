@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment Successful | SmartCart</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    font-family:'Segoe UI', sans-serif;
+    background:#f3f4f6;
+}
+
+.main-wrapper{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+/* HEADER */
+.main-header{
+    background:linear-gradient(90deg,#111827,#1f2937);
+    color:white;
+    padding:14px 25px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.main-header a{
+    color:#cbd5e1;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+.main-header a:hover{
+    color:white;
+}
+
+/* SUCCESS CARD */
+.success-card{
+    background:white;
+    padding:45px;
+    border-radius:20px;
+    width:100%;
+    max-width:480px;
+    text-align:center;
+    box-shadow:0 20px 50px rgba(0,0,0,0.08);
+    animation:fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+.success-icon{
+    font-size:65px;
+    color:#16a34a;
+    animation:pop 0.5s ease;
+}
+
+@keyframes pop{
+    0%{transform:scale(0.5);opacity:0;}
+    100%{transform:scale(1);opacity:1;}
+}
+
+.success-card h2{
+    color:#16a34a;
+    margin-top:15px;
+    font-weight:600;
+}
+
+/* DETAILS BOX */
+.details-box{
+    background:#f8fafc;
+    padding:18px;
+    border-radius:12px;
+    margin-top:20px;
+    text-align:left;
+    font-size:14px;
+}
+
+.details-box p{
+    margin:6px 0;
+}
+
+/* BUTTONS */
+.btn-primary-modern{
+    margin-top:20px;
+    padding:10px 18px;
+    border-radius:8px;
+}
+
+.btn-outline-modern{
+    margin-top:10px;
+    border-radius:8px;
+}
+
+/* FOOTER */
+.main-footer{
+    background:linear-gradient(135deg,#111827,#1f2937);
+    color:#cbd5e1;
+    padding:25px;
+    text-align:center;
+}
+
+.tech-badges .badge{
+    margin:5px;
+    font-size:11px;
+    padding:6px 12px;
+    border-radius:50px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔷 HEADER -->
+<header class="main-header d-flex justify-content-between align-items-center">
+    <div class="fw-bold">🛒 SmartCart</div>
+    <div>
+        <a href="/user-dashboard">Dashboard</a>
+        <a href="/user/my-orders">My Orders</a>
+        <a href="/user-logout" class="text-danger">Logout</a>
+    </div>
+</header>
+
+<!-- 🔷 MAIN -->
+<div class="main-wrapper">
+
+<div class="success-card">
+
+<i class="bi bi-check-circle-fill success-icon"></i>
+
+<h2>Payment Successful!</h2>
+<p class="text-muted">Thank you for your purchase 🎉</p>
+
+<div class="details-box">
+<p><strong>Payment ID:</strong> {{ payment_id }}</p>
+<p><strong>Order ID:</strong> {{ order_id }}</p>
+<p><strong>Status:</strong> <span class="text-success fw-bold">Paid</span></p>
+</div>
+
+<a href="/user/products" class="btn btn-primary w-100 btn-primary-modern">
+Continue Shopping
+</a>
+
+<a href="/user/my-orders" class="btn btn-outline-dark w-100 btn-outline-modern">
+View My Orders
+</a>
+
+</div>
+</div>
+
+<!-- 🔷 FOOTER -->
+<footer class="main-footer">
+    © 2026 SmartCart | Secure Shopping Experience <br>
+
+    Developed with ❤️ by 
+    <span style="color:#60a5fa; font-weight:600;">
+        Satya Kudipudi
+    </span>
+
+    <div class="tech-badges mt-3">
+        <span class="badge bg-warning text-dark">Python</span>
+        <span class="badge bg-dark">Flask</span>
+        <span class="badge bg-secondary">SQLite</span>
+        <span class="badge bg-danger">HTML</span>
+        <span class="badge bg-info text-dark">CSS</span>
+        <span class="badge bg-success">JavaScript</span>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

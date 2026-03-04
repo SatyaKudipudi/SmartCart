@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User Registration | SmartCart</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+                url("https://images.unsplash.com/photo-1556740738-b6a63e27c4df");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.register-box {
+    background: rgba(255,255,255,0.95);
+    padding: 40px;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 20px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.4);
+    backdrop-filter: blur(8px);
+}
+
+.flash {
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+/* Premium Footer */
+.main-footer {
+    background: linear-gradient(135deg,#111827,#1f2937);
+    color: #cbd5e1;
+    padding: 40px 15px;
+}
+
+.tech-badges .badge {
+    margin: 3px;
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 50px;
+}
+
+.footer-link {
+    color:#cbd5e1;
+    text-decoration:none;
+}
+
+.footer-link:hover {
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+<div class="container-fluid px-3">
+<a class="navbar-brand fw-bold" href="/">🛒 SmartCart</a>
+
+<div class="ms-auto">
+<a href="/user-login" class="btn btn-outline-light btn-sm me-2">
+Login
+</a>
+<a href="/user-register" class="btn btn-primary btn-sm">
+Register
+</a>
+</div>
+</div>
+</nav>
+
+<!-- MAIN -->
+<div class="main-content">
+
+<div class="register-box">
+
+<h2 class="text-center mb-4">Create Account 🚀</h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% for category, message in messages %}
+<div class="alert alert-{{ category }} flash">
+{{ message }}
+</div>
+{% endfor %}
+{% endwith %}
+
+<form method="POST" action="/user-register">
+
+<div class="mb-3">
+<label class="form-label fw-bold">Name</label>
+<input type="text" name="name" class="form-control rounded-3" required>
+</div>
+
+<div class="mb-3">
+<label class="form-label fw-bold">Email</label>
+<input type="email" name="email" class="form-control rounded-3" required>
+</div>
+
+<div class="mb-3">
+<label class="form-label fw-bold">Password</label>
+<input type="password" name="password" class="form-control rounded-3" required>
+</div>
+
+<button type="submit" class="btn btn-primary w-100 py-2 rounded-3">
+Register
+</button>
+
+</form>
+
+<div class="text-center mt-3">
+Already have an account?
+<a href="/user-login" class="fw-bold text-decoration-none">
+Login here
+</a>
+</div>
+
+</div>
+</div>
+
+<!-- PREMIUM FOOTER -->
+<footer class="main-footer">
+
+<div class="container">
+<div class="row text-center text-md-start">
+
+<div class="col-md-4 mb-3">
+<h6 class="fw-bold">🛒 SmartCart</h6>
+<p class="small">
+Secure, fast & modern e-commerce experience.
+</p>
+</div>
+
+<div class="col-md-4 mb-3">
+<h6 class="fw-bold">Quick Links</h6>
+<p class="small mb-1">
+<a href="/user-login" class="footer-link">Login</a>
+</p>
+<p class="small mb-1">
+<a href="/user-register" class="footer-link">Register</a>
+</p>
+<p class="small mb-1">
+<a href="/" class="footer-link">Home</a>
+</p>
+</div>
+
+<div class="col-md-4 mb-3">
+<h6 class="fw-bold">Developed By</h6>
+<p style="font-size:16px; font-weight:600; color:#60a5fa;">
+Satya Kudipudi
+</p>
+
+<div class="tech-badges">
+<span class="badge bg-warning text-dark">Python</span>
+<span class="badge bg-dark">Flask</span>
+<span class="badge bg-secondary">SQLite</span>
+<span class="badge bg-danger">HTML</span>
+<span class="badge bg-info text-dark">CSS</span>
+<span class="badge bg-success">JavaScript</span>
+</div>
+</div>
+
+</div>
+
+<hr class="border-secondary">
+
+<p class="text-center small mb-0">
+© 2026 SmartCart | Secure & Trusted Platform
+</p>
+
+</div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

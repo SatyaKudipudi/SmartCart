@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Profile</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+
+            background: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f') no-repeat center center/cover;
+            min-height: 100vh;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Dark overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.65);
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        /* HEADER */
+        .main-header {
+    background: linear-gradient(90deg, #000000, #1e293b);
+    padding: 15px 25px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    color: white;
+}
+
+        .main-header a {
+            color: #00d4ff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+        }
+
+        .main-header a:hover {
+            color: white;
+        }
+
+        /* Main Wrapper */
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 35px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+            color: white;
+            text-align: center;
+            transition: 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+        }
+
+        img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid #00c3ff;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 6px #00c3ff;
+        }
+
+        input[type="file"] {
+            background: white;
+            color: black;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, #00c3ff, #0072ff);
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .flash {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        /* FOOTER */
+        .main-footer {
+            position: relative;
+            z-index: 1;
+            background: rgba(0, 0, 0, 0.75);
+            color: #ccc;
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+        }
+
+        .tech-badges .badge {
+            padding: 6px 14px;
+            margin: 6px;
+            border-radius: 50px;
+            font-size: 12px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- 🔥 UPDATED ADMIN HEADER -->
+<header class="main-header d-flex justify-content-between align-items-center">
+
+    <div class="fw-bold fs-5">
+        🛒 SmartCart 
+        <span class="badge bg-primary ms-2">ADMIN</span>
+    </div>
+
+    <div class="d-flex align-items-center gap-4">
+
+        <!-- Dashboard Icon -->
+        <a href="/admin-dashboard" class="text-white text-decoration-none">
+            <i class="bi bi-speedometer2 fs-5"></i>
+        </a>
+
+        <!-- Orders Icon -->
+        <a href="/admin/orders" class="text-white text-decoration-none">
+            <i class="bi bi-receipt fs-5"></i>
+        </a>
+
+        <!-- Admin Dropdown -->
+        <div class="dropdown">
+            <button class="btn btn-dark dropdown-toggle"
+                    data-bs-toggle="dropdown">
+                <i class="bi bi-person-circle me-2"></i>
+                {{ admin.name }}
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+                <li>
+                    <a class="dropdown-item" href="/admin/profile">
+                        <i class="bi bi-person me-2"></i>Profile
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item" href="/admin/orders">
+                        <i class="bi bi-receipt me-2"></i>Orders
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item" href="/admin-dashboard">
+                        <i class="bi bi-receipt me-2"></i>dashboard
+                    </a>
+                </li>
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                    <a class="dropdown-item text-danger" href="/admin-logout">
+                        <i class="bi bi-box-arrow-right me-2"></i>Logout
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+</header>
+
+<!-- 🔷 PROFILE CENTER -->
+<div class="main-wrapper">
+
+    <div class="profile-card">
+
+        <h2>Admin Profile</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% for category, message in messages %}
+            <div class="flash alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endwith %}
+
+        {% if admin.profile_image %}
+            <img src="/static/uploads/admin_profiles/{{ admin.profile_image }}">
+        {% else %}
+            <img src="https://via.placeholder.com/120">
+        {% endif %}
+
+        <form method="POST" action="/admin/profile" enctype="multipart/form-data">
+
+            <input type="text" name="name" value="{{ admin.name }}" required>
+
+            <input type="email" name="email" value="{{ admin.email }}" required>
+
+            <input type="password" name="password" placeholder="New Password (optional)">
+
+            <input type="file" name="profile_image" accept="image/*">
+
+            <button type="submit">Update Profile</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- 🔷 FOOTER -->
+<footer class="main-footer">
+    © 2026 SmartCart | Admin Module <br>
+
+    Developed with ❤️ by 
+    <span style="color:#00d4ff; font-weight:600;">
+        Satya Kudipudi
+    </span>
+
+    <div class="tech-badges mt-2">
+        <span class="badge bg-warning text-dark">Python</span>
+        <span class="badge bg-dark">Flask</span>
+        <span class="badge bg-secondary">SQLite</span>
+        <span class="badge bg-danger">HTML</span>
+        <span class="badge bg-info text-dark">CSS</span>
+        <span class="badge bg-success">JavaScript</span>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

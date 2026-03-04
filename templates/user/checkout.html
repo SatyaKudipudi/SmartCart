@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | SmartCart</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+background:#f3f4f6;
+font-family:'Segoe UI',sans-serif;
+}
+
+.main-wrapper{flex:1}
+
+/* HEADER */
+.main-header{
+background:linear-gradient(90deg,#111827,#1f2937);
+color:white;
+padding:14px 25px;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.main-header a{
+color:#cbd5e1;
+text-decoration:none;
+margin-left:20px;
+}
+
+.main-header a:hover{
+color:white;
+}
+
+/* Address */
+.address-card{
+border-radius:14px;
+border:2px solid #e5e7eb;
+transition:0.3s;
+background:white;
+}
+
+.address-card:hover{
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.address-radio{
+transform:scale(1.2);
+margin-right:10px;
+}
+
+input[type="radio"]:checked + .card{
+border:2px solid #16a34a;
+}
+
+/* Summary */
+.summary-box{
+border-radius:18px;
+padding:25px;
+background:white;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+position:sticky;
+top:100px;
+}
+
+.summary-box h5{
+border-bottom:1px solid #eee;
+padding-bottom:10px;
+margin-bottom:15px;
+}
+
+.total-text{
+font-size:20px;
+font-weight:bold;
+color:#16a34a;
+}
+
+/* Footer */
+.main-footer{
+background:linear-gradient(135deg,#111827,#1f2937);
+color:#cbd5e1;
+padding:25px;
+text-align:center;
+}
+
+.tech-badges .badge{
+margin:5px;
+font-size:11px;
+padding:6px 12px;
+border-radius:50px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="main-header d-flex justify-content-between align-items-center">
+<div class="fw-bold">🛒 SmartCart</div>
+
+<div>
+<a href="/user/dashboard">Dashboard</a>
+<a href="/user/cart">Cart</a>
+<a href="/user/logout" class="text-danger">Logout</a>
+</div>
+</header>
+
+<div class="container my-5 main-wrapper">
+
+<!-- 🔥 IMPORTANT FIX HERE -->
+<form method="POST" action="/user/pay">
+
+<div class="row g-5">
+
+<!-- LEFT SIDE -->
+<div class="col-lg-8">
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+<h4>📍 Select Shipping Address</h4>
+
+<a href="/user/addresses" class="btn btn-primary btn-sm">
++ Add New Address
+</a>
+</div>
+
+{% for addr in addresses %}
+<div class="mb-4">
+
+<label class="w-100">
+
+<input type="radio"
+name="address_id"
+value="{{ addr.address_id }}"
+class="form-check-input address-radio"
+{% if loop.first %} checked {% endif %}
+required>
+
+<div class="card address-card p-3 mt-2">
+
+<h6 class="fw-bold mb-2">
+{{ addr.full_name }}
+</h6>
+
+<p class="mb-1">
+{{ addr.house }}, {{ addr.area }}
+</p>
+
+<p class="mb-1">
+{{ addr.city }}, {{ addr.state }} - {{ addr.pincode }}
+</p>
+
+<p class="mb-2 text-muted">
+📞 {{ addr.phone }}
+</p>
+
+<div class="d-flex gap-2">
+
+<a href="/user/edit-address/{{ addr.address_id }}"
+class="btn btn-outline-primary btn-sm">
+Edit
+</a>
+
+<a href="/user/delete-address/{{ addr.address_id }}"
+class="btn btn-outline-danger btn-sm"
+onclick="return confirm('Delete this address?')">
+Delete
+</a>
+
+</div>
+
+</div>
+</label>
+
+</div>
+{% else %}
+
+<div class="alert alert-warning">
+No addresses found. Please add one.
+</div>
+
+{% endfor %}
+
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="col-lg-4">
+
+<div class="summary-box">
+
+<h5>🧾 Order Summary</h5>
+
+{% for item in cart_items %}
+<div class="d-flex justify-content-between mb-2">
+<span>{{ item.name }} (x{{ item.quantity }})</span>
+<span>₹ {{ item.price * item.quantity }}</span>
+</div>
+{% endfor %}
+
+<hr>
+
+<div class="d-flex justify-content-between total-text">
+<span>Total</span>
+<span>₹ {{ "{:,.2f}".format(total) }}</span>
+</div>
+
+<p class="text-success mt-3">
+🚚 Estimated Delivery:
+<strong>3-5 Business Days</strong>
+</p>
+
+<button type="submit"
+class="btn btn-success w-100 mt-3">
+Continue to Payment 💳
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="main-footer">
+
+© 2026 SmartCart | Secure Checkout
+
+<br><br>
+
+Developed with ❤️ by
+<span style="color:#60a5fa;font-weight:600;">
+Satya Kudipudi
+</span>
+
+<div class="tech-badges mt-3">
+
+<span class="badge bg-warning text-dark">Python</span>
+<span class="badge bg-dark">Flask</span>
+<span class="badge bg-secondary">SQLite</span>
+<span class="badge bg-danger">HTML</span>
+<span class="badge bg-info text-dark">CSS</span>
+<span class="badge bg-success">JavaScript</span>
+
+</div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

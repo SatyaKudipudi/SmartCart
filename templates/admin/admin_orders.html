@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Orders</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-wrapper {
+            flex: 1;
+        }
+
+        /* HEADER */
+        .main-header {
+    background: linear-gradient(90deg, #000000, #1e293b);
+    padding: 15px 25px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    color: white;
+}
+
+        .main-header a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+        }
+
+        .main-header a:hover {
+            color: white;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            min-height: calc(100vh - 60px);
+            background: #1f2937;
+        }
+
+        .sidebar a {
+            color: #cbd5e1;
+            padding: 10px 15px;
+            display: block;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 5px;
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #3b82f6;
+            color: white;
+        }
+
+        /* Revenue Cards */
+        .card {
+            border-radius: 15px;
+        }
+
+        /* Footer */
+        .admin-footer {
+            background: linear-gradient(135deg, #111827, #1f2937);
+            color: #cbd5e1;
+            padding: 25px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .tech-badges .badge {
+            padding: 6px 14px;
+            margin: 6px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .tech-badges .badge:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔥 UPDATED ADMIN HEADER -->
+<header class="main-header d-flex justify-content-between align-items-center">
+
+    <div class="fw-bold fs-5">
+        🛒 SmartCart 
+        <span class="badge bg-primary ms-2">ADMIN</span>
+    </div>
+
+    <div class="d-flex align-items-center gap-4">
+
+        <!-- Dashboard Icon -->
+        <a href="/admin-dashboard" class="text-white text-decoration-none">
+            <i class="bi bi-speedometer2 fs-5"></i>
+        </a>
+
+        <!-- Orders Icon -->
+        <a href="/admin/orders" class="text-white text-decoration-none">
+            <i class="bi bi-receipt fs-5"></i>
+        </a>
+
+        <!-- Admin Dropdown -->
+        <div class="dropdown">
+            <button class="btn btn-dark dropdown-toggle"
+                    data-bs-toggle="dropdown">
+                <i class="bi bi-person-circle me-2"></i>
+                {{ admin_name }}
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end shadow">
+                <li>
+                    <a class="dropdown-item" href="/admin/profile">
+                        <i class="bi bi-person me-2"></i>Profile
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item" href="/admin/orders">
+                        <i class="bi bi-receipt me-2"></i>Orders
+                    </a>
+                </li>
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                    <a class="dropdown-item text-danger" href="/admin-logout">
+                        <i class="bi bi-box-arrow-right me-2"></i>Logout
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+</header>
+
+<div class="container-fluid main-wrapper">
+<div class="row">
+
+    <!-- 🔷 SIDEBAR -->
+    <div class="col-lg-2 d-none d-lg-block sidebar text-white p-3">
+
+        <a href="/admin-dashboard">
+            <i class="bi bi-speedometer2 me-2"></i>Dashboard
+        </a>
+
+        <a href="/admin/add-item">
+            <i class="bi bi-plus-circle me-2"></i>Add Product
+        </a>
+
+        <a href="/admin/item-list">
+            <i class="bi bi-box-seam me-2"></i>Products
+        </a>
+
+        <a href="/admin/orders" class="active">
+            <i class="bi bi-receipt me-2"></i>Orders
+        </a>
+
+    </div>
+
+    <!-- 🔷 MAIN CONTENT -->
+    <div class="col-lg-10 col-12 p-4">
+
+        <h3 class="mb-4">📦 Orders Overview</h3>
+
+        <!-- Revenue Cards -->
+        <div class="row g-4 mb-4">
+
+            <div class="col-md-4">
+                <div class="card bg-primary text-white p-3 shadow-sm">
+                    <h6>Total Orders</h6>
+                    <h3>{{ total_orders }}</h3>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card bg-success text-white p-3 shadow-sm">
+                    <h6>Total Revenue</h6>
+                    <h3>₹ {{ total_revenue }}</h3>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card bg-warning text-dark p-3 shadow-sm">
+                    <h6>Pending Payments</h6>
+                    <h3>{{ pending_orders }}</h3>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Accordion Orders -->
+        <div class="accordion" id="ordersAccordion">
+
+            {% for order in orders %}
+            <div class="accordion-item mb-3 shadow-sm">
+
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed d-flex justify-content-between align-items-center"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#order{{ order['order_id'] }}">
+
+                        <div>
+                            <strong>#{{ order['order_id'] }}</strong>
+                            | ₹ {{ order['amount'] }}
+                            | {{ order['created_at'] }}
+                        </div>
+
+                        {% if order['payment_status'] == 'paid' %}
+                            <span class="badge bg-success ms-2">Paid</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark ms-2">
+                                {{ order['payment_status'] }}
+                            </span>
+                        {% endif %}
+                    </button>
+                </h2>
+
+                <div id="order{{ order['order_id'] }}"
+                     class="accordion-collapse collapse"
+                     data-bs-parent="#ordersAccordion">
+
+                    <div class="accordion-body">
+
+                        <p>
+                            <strong>Status:</strong>
+                            {% if order['order_status'] == 'Processing' %}
+                                <span class="badge bg-primary">Processing</span>
+                            {% elif order['order_status'] == 'Delivered' %}
+                                <span class="badge bg-success">Delivered</span>
+                            {% elif order['order_status'] == 'Cancelled' %}
+                                <span class="badge bg-danger">Cancelled</span>
+                            {% else %}
+                                <span class="badge bg-secondary">
+                                    {{ order['order_status'] }}
+                                </span>
+                            {% endif %}
+                        </p>
+
+                        <a href="/admin/order/{{ order['order_id'] }}"
+                           class="btn btn-sm btn-outline-primary">
+                           View Full Details →
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+            {% else %}
+                <div class="text-center p-4 bg-white shadow-sm rounded">
+                    No orders yet
+                </div>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</div>
+</div>
+
+<!-- 🔷 FOOTER -->
+<footer class="admin-footer">
+    © 2026 SmartCart | Admin Panel <br>
+    Developed with ❤️ by Satya Kudipudi
+
+    <div class="tech-badges mt-3">
+        <span class="badge bg-warning text-dark">Python</span>
+        <span class="badge bg-dark">Flask</span>
+        <span class="badge bg-secondary">SQLite</span>
+        <span class="badge bg-danger">HTML</span>
+        <span class="badge bg-info text-dark">CSS</span>
+        <span class="badge bg-success">JavaScript</span>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

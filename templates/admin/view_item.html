@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Details | SmartCart Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #eef1f6;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* ===== HEADER ===== */
+        .main-header {
+            background: linear-gradient(90deg, #000000, #1e293b);
+            padding: 15px 25px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            color: white;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 230px;
+            height: calc(100vh - 80px);
+            background: #111827;
+            padding: 20px 15px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 12px 15px;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2563eb;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        /* ===== CONTENT ===== */
+        .content-wrapper {
+            margin-top: 90px;
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .details-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .details-card:hover {
+            box-shadow: 0 20px 45px rgba(0,0,0,0.12);
+        }
+
+        .details-card img {
+            width: 260px;
+            height: 260px;
+            object-fit: contain;
+            border-radius: 15px;
+            background: #f8f9fa;
+            padding: 15px;
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #16a34a;
+        }
+
+        /* ===== FOOTER ===== */
+        .admin-footer {
+            background: linear-gradient(135deg, #111827, #1f2937);
+            color: #cbd5e1;
+            padding: 25px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .tech-badges .badge {
+            margin: 5px;
+            font-size: 11px;
+            padding: 6px 12px;
+            border-radius: 50px;
+        }
+
+        @media (max-width: 991px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                top: 0;
+            }
+
+            .content-wrapper {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔥 HEADER -->
+<header class="main-header d-flex justify-content-between align-items-center">
+    <div class="fw-bold fs-5">
+        🛒 SmartCart <span class="badge bg-primary ms-2">ADMIN</span>
+    </div>
+
+    <div class="dropdown">
+        <button class="btn btn-dark dropdown-toggle"
+                data-bs-toggle="dropdown">
+            <i class="bi bi-person-circle me-2"></i>
+            {{ admin_name }}
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end shadow">
+            <li>
+                <a class="dropdown-item" href="/admin/profile">Profile</a>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+                <a class="dropdown-item text-danger" href="/admin-logout">Logout</a>
+            </li>
+        </ul>
+    </div>
+</header>
+
+<!-- 🔷 SIDEBAR -->
+<div class="sidebar">
+    <a href="/admin-dashboard">
+        <i class="bi bi-speedometer2 me-2"></i>Dashboard
+    </a>
+
+    <a href="/admin/add-item">
+        <i class="bi bi-plus-circle me-2"></i>Add Product
+    </a>
+
+    <a href="/admin/item-list" class="active">
+        <i class="bi bi-box-seam me-2"></i>Products
+    </a>
+
+    <a href="/admin/orders">
+        <i class="bi bi-receipt me-2"></i>Orders
+    </a>
+
+    <a href="/admin/profile">
+        <i class="bi bi-person-circle me-2"></i>Profile
+    </a>
+</div>
+
+<!-- 🔷 MAIN CONTENT -->
+<div class="content-wrapper">
+
+    <h3 class="mb-4 fw-bold">📦 Product Details</h3>
+
+    <div class="details-card">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-4 text-center mb-4 mb-md-0">
+                <img src="/static/uploads/product_images/{{ product.image }}">
+            </div>
+
+            <div class="col-md-8">
+
+                <h4 class="mb-3 fw-bold">{{ product.name }}</h4>
+
+                <p class="text-muted">{{ product.description }}</p>
+
+                <p><strong>Category:</strong> {{ product.category }}</p>
+
+                <p class="price">₹ {{ product.price }}</p>
+
+                <p>
+                    <strong>Stock:</strong>
+                    {% if product.stock < 5 %}
+                        <span class="badge bg-danger">
+                            Low Stock ({{ product.stock }})
+                        </span>
+                    {% else %}
+                        <span class="badge bg-success">
+                            In Stock ({{ product.stock }})
+                        </span>
+                    {% endif %}
+                </p>
+
+                <div class="mt-4">
+                    <a href="/admin/update-item/{{ product.product_id }}"
+                       class="btn btn-warning me-2">
+                       ✏ Edit Product
+                    </a>
+
+                    <a href="/admin/item-list"
+                       class="btn btn-outline-secondary">
+                       ⬅ Back to List
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- 🔷 FOOTER -->
+<footer class="admin-footer">
+    © 2026 SmartCart | Admin Panel <br>
+    Developed with ❤️ by 
+    <span style="color:#60a5fa; font-weight:600;">Satya Kudipudi</span>
+
+    <div class="tech-badges mt-3">
+        <span class="badge bg-warning text-dark">Python</span>
+        <span class="badge bg-dark">Flask</span>
+        <span class="badge bg-secondary">SQLite</span>
+        <span class="badge bg-danger">HTML</span>
+        <span class="badge bg-info text-dark">CSS</span>
+        <span class="badge bg-success">JavaScript</span>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
